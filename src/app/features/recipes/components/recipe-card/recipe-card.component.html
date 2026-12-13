@@ -1,0 +1,50 @@
+<article class="recipe-card">
+  <button
+    class="recipe-card__photo"
+    type="button"
+    (click)="open.emit()"
+    [attr.aria-label]="'Ouvrir la recette : ' + match().recipe.name"
+  >
+    <app-recipe-image [recipe]="match().recipe" />
+  </button>
+  <div class="recipe-card__meta">
+    <span>{{ match().recipe.minutes }} min</span
+    ><span>{{ dietNames[match().recipe.diet] }}</span>
+  </div>
+  <h3>{{ match().recipe.name }}</h3>
+  <p class="recipe-card__description">{{ match().recipe.description }}</p>
+  <div class="recipe-card__stock">
+    <strong
+      >{{ match().available.length }}/{{
+        match().recipe.ingredients.length
+      }}</strong
+    >
+    ingrédients repérés en stock
+  </div>
+  @if (match().urgent.length) {
+    <p class="recipe-card__urgent">
+      À utiliser bientôt :
+      @for (id of match().urgent; track id; let last = $last) {
+        {{ ingredients.get(id)?.name }}{{ last ? '' : ', ' }}
+      }
+    </p>
+  } @else {
+    <p class="recipe-card__urgent recipe-card__urgent--neutral">
+      Utilise vos réserves actuelles
+    </p>
+  }
+  <p class="recipe-card__missing">
+    @if (match().missing.length) {
+      {{ match().missing.length }} ingrédient(s) à compléter
+    } @else {
+      Tous les ingrédients sont repérés · quantités à vérifier
+    }
+  </p>
+  <button
+    type="button"
+    (click)="open.emit()"
+    [attr.aria-label]="'Voir la recette : ' + match().recipe.name"
+  >
+    Voir la recette <span aria-hidden="true">→</span>
+  </button>
+</article>

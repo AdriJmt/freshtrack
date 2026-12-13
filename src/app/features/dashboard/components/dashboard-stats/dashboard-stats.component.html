@@ -23,7 +23,14 @@
       vérifier</small
     ></a
   >
-  <a routerLink="/produits" [queryParams]="{ etat: 'consumed' }" class="stats__card"><span>Articles consommés <i aria-hidden="true">↗</i></span><strong>{{ counts().consumed }}</strong><small>articles retirés de vos réserves</small></a>
+  <a
+    routerLink="/produits"
+    [queryParams]="{ etat: 'consumed' }"
+    class="stats__card"
+    ><span>Articles consommés <i aria-hidden="true">↗</i></span
+    ><strong>{{ counts().consumed }}</strong
+    ><small>articles retirés de vos réserves</small></a
+  >
   <a routerLink="/stockages" class="stats__card"
     ><span>Vos espaces <i aria-hidden="true">↗</i></span
     ><strong>{{ storageCount() }}</strong

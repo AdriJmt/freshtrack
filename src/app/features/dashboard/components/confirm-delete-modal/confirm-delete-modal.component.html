@@ -4,7 +4,7 @@
   </p>
   <p class="muted">{{ description() }}</p>
   @if (errorMessage()) {
-    <p class="error" role="alert">{{ errorMessage() }}</p>
+    <app-alert type="error">{{ errorMessage() }}</app-alert>
   }
   <footer class="modal-footer">
     <button type="button" [disabled]="deleting()" (click)="cancel.emit()">

@@ -1,3 +1,6 @@
+import { AlertComponent } from '../../../../shared/ui/alert/alert.component';
+import { NotificationService } from '../../../../core/notifications/notification.service';
+import { DeleteAccountModalComponent } from '../../components/delete-account-modal/delete-account-modal.component';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -11,7 +14,9 @@ import { validPassword } from '../../../../shared/utils/password';
 @Component({
   selector: 'app-account',
   imports: [
+    AlertComponent,
     FormsModule,
+    DeleteAccountModalComponent,
     RouterLink,
     PasswordFieldComponent,
     ContentSkeletonComponent,
@@ -20,9 +25,13 @@ import { validPassword } from '../../../../shared/utils/password';
   styleUrl: './account.component.scss',
 })
 export class AccountComponent implements OnInit {
+  private readonly notifications = inject(NotificationService);
   private readonly api = inject(AccountService);
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
+  readonly deleting = signal(false);
+  readonly deletingOpen = signal(false);
+  readonly deletionError = signal('');
   readonly account = signal<AccountDto | null>(null);
   readonly loading = signal(true);
   readonly saving = signal(false);
@@ -58,7 +67,16 @@ export class AccountComponent implements OnInit {
     this.saved.set(false);
     this.profileError.set('');
     try {
-      this.account.set(await this.api.update(this.displayName.trim()));
+      this.account.set(
+        await this.notifications.track(
+          () => this.api.update(this.displayName.trim()),
+          {
+            pending: 'Enregistrement du profil…',
+            success: 'Profil enregistré.',
+            error: 'Impossible d’enregistrer le profil.',
+          },
+        ),
+      );
       this.saved.set(true);
     } catch {
       this.profileError.set('Impossible d’enregistrer votre nom. Réessayez.');
@@ -77,10 +95,18 @@ export class AccountComponent implements OnInit {
     this.changingPassword.set(true);
     this.passwordError.set('');
     try {
-      await this.api.changePassword({
-        currentPassword: this.currentPassword,
-        newPassword: this.newPassword,
-      });
+      await this.notifications.track(
+        () =>
+          this.api.changePassword({
+            currentPassword: this.currentPassword,
+            newPassword: this.newPassword,
+          }),
+        {
+          pending: 'Modification du mot de passe…',
+          success: 'Mot de passe modifié. Reconnectez-vous.',
+          error: 'Impossible de modifier le mot de passe.',
+        },
+      );
       // Password changes revoke refresh sessions; return to login with an explicit success message.
       try {
         await this.auth.logout();
@@ -99,6 +125,35 @@ export class AccountComponent implements OnInit {
       );
     } finally {
       this.changingPassword.set(false);
+    }
+  }
+  async deleteAccount(password: string): Promise<void> {
+    if (this.deleting()) return;
+    this.deleting.set(true);
+    this.deletionError.set('');
+    try {
+      await this.notifications.track(() => this.api.delete(password), {
+        pending: 'Suppression du compte…',
+        success: 'Compte et données supprimés.',
+        error: 'Impossible de confirmer la suppression du compte.',
+      });
+      // Clear the local session even if removing the already-revoked cookie fails.
+      try {
+        await this.auth.logout();
+      } catch {
+        /* logout clears local authentication in finally */
+      }
+      await this.router.navigate(['/connexion'], {
+        queryParams: { accountDeleted: true },
+      });
+    } catch (error) {
+      this.deletionError.set(
+        error instanceof HttpErrorResponse && error.status === 400
+          ? 'Le mot de passe actuel est incorrect. Votre compte a été conservé.'
+          : 'Impossible de confirmer la suppression. Vérifiez votre connexion puis réessayez.',
+      );
+    } finally {
+      this.deleting.set(false);
     }
   }
 }

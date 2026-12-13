@@ -1,0 +1,312 @@
+<div class="workspace recipes">
+  <header class="workspace__heading">
+    <div>
+      <h1>Mes recettes</h1>
+      <p>Cuisinez vos réserves, préparez votre semaine.</p>
+    </div>
+    <button
+      class="action"
+      type="button"
+      [disabled]="!planner.ready() || planner.busy()"
+      (click)="openPreferences()"
+    >
+      Préférences et allergies
+    </button>
+  </header>
+  @if (planner.loading()) {
+    <div
+      class="week-skeleton"
+      role="status"
+      aria-label="Chargement du planning"
+      aria-busy="true"
+    >
+      @for (day of [1, 2, 3, 4, 5, 6, 7]; track day) {
+        <div><i></i><span></span><span></span></div>
+      }
+    </div>
+    <app-content-skeleton
+      variant="recipes"
+      [count]="6"
+      label="Chargement des recettes"
+    />
+  } @else if (!planner.ready()) {
+    <app-alert type="error">
+      {{ planner.error() }}
+      <button class="action" type="button" (click)="planner.load()">
+        Réessayer
+      </button>
+    </app-alert>
+  } @else {
+    <div class="preferences-summary">
+      <span>{{ dietLabel() }}</span
+      ><span>{{ planner.preferences().servings }} personne(s)</span
+      ><span>≤ {{ planner.preferences().maxMinutes }} min</span>
+      @if (planner.preferences().allergies.length) {
+        <span
+          >{{ planner.preferences().allergies.length }} allergène(s)
+          exclu(s)</span
+        >
+      }
+      @if (planner.preferences().sport !== 'BALANCED') {
+        <span>{{ sportLabel() }}</span>
+      }
+    </div>
+    @if (planner.error() && !editingPreferences() && !selected()) {
+      <app-alert type="error">{{ planner.error() }}</app-alert>
+    }
+    <section
+      class="week"
+      aria-labelledby="week-title"
+      [attr.aria-busy]="planner.weekLoading()"
+    >
+      <header class="section-heading">
+        <div>
+          <h2 id="week-title">Ma semaine</h2>
+          <p>
+            {{ planner.slots().length }}/14 repas prévus · les jours passés ne
+            sont pas complétés automatiquement.
+          </p>
+        </div>
+        <button
+          class="action action--primary"
+          type="button"
+          [disabled]="planner.busy() || !planner.suggestions().length"
+          (click)="planner.fillWeek()"
+        >
+          {{
+            planner.saving() ? 'Enregistrement…' : 'Compléter les repas libres'
+          }}
+        </button>
+      </header>
+      <div class="week-nav">
+        <div>
+          <button
+            type="button"
+            class="icon-button"
+            aria-label="Semaine précédente"
+            [disabled]="planner.busy()"
+            (click)="changeWeek(-1)"
+          >
+            ←</button
+          ><strong>{{ weekLabel() }}</strong
+          ><button
+            type="button"
+            class="icon-button"
+            aria-label="Semaine suivante"
+            [disabled]="planner.busy()"
+            (click)="changeWeek(1)"
+          >
+            →
+          </button>
+        </div>
+        <button
+          class="text-button"
+          type="button"
+          [disabled]="planner.busy()"
+          (click)="currentWeek()"
+        >
+          Cette semaine
+        </button>
+      </div>
+      @if (planner.weekLoading()) {
+        <p class="note" role="status">Chargement du planning de la semaine…</p>
+      }
+      <div class="week-grid">
+        @for (day of days(); track day.day) {
+          <article class="day" [class.day--past]="day.past">
+            <h3>{{ day.label }}</h3>
+            @for (entry of day.meals; track entry.meal) {
+              <div class="meal" [class.meal--blocked]="entry.blocked">
+                <span class="meal__label">{{
+                  entry.meal === 'LUNCH' ? 'Déjeuner' : 'Dîner'
+                }}</span>
+                @if (entry.slot) {
+                  @if (entry.match) {
+                    <button
+                      class="meal__recipe"
+                      type="button"
+                      (click)="
+                        selected.set(entry.recipe!);
+                        choosing.set(day.day + ':' + entry.meal)
+                      "
+                    >
+                      {{ entry.recipe!.name }}</button
+                    ><small
+                      >{{ entry.match.available.length }} ingrédient(s) du
+                      stock</small
+                    >
+                  } @else {
+                    <strong>Recette à remplacer</strong
+                    ><small>Préférences, stock ou dates incompatibles.</small>
+                  }
+                  <button
+                    class="text-button"
+                    type="button"
+                    [disabled]="planner.busy()"
+                    [attr.aria-label]="
+                      'Retirer le ' +
+                      (entry.meal === 'LUNCH' ? 'déjeuner' : 'dîner') +
+                      ' du ' +
+                      day.label
+                    "
+                    (click)="planner.remove(day.day, entry.meal)"
+                  >
+                    Retirer
+                  </button>
+                } @else {
+                  <button
+                    class="meal__empty"
+                    type="button"
+                    [disabled]="planner.busy() || day.past"
+                    (click)="choose(day.day, entry.meal)"
+                  >
+                    {{ day.past ? 'Non prévu' : '+ Choisir une recette' }}
+                  </button>
+                }
+              </div>
+            }
+          </article>
+        }
+      </div>
+      <p class="note">
+        Le planning ne réserve ni ne déduit les produits. Vérifiez les quantités
+        cumulées si un ingrédient revient dans plusieurs repas. Marquez les
+        produits comme consommés après avoir cuisiné.
+      </p>
+    </section>
+    <div class="recipe-layout">
+      <section aria-labelledby="recipe-suggestions">
+        <header class="section-heading">
+          <div>
+            <h2 id="recipe-suggestions" tabindex="-1">
+              À cuisiner avec vos produits
+            </h2>
+            <p>
+              Les dates proches passent en premier. Chaque recette utilise au
+              moins un aliment de vos réserves.
+            </p>
+          </div>
+        </header>
+        @if (choosing()) {
+          <div class="feedback">
+            Choisissez une recette puis confirmez le repas de destination.
+            <button
+              class="text-button"
+              type="button"
+              (click)="choosing.set('')"
+            >
+              Annuler le choix
+            </button>
+          </div>
+        }
+        <div class="filters" role="group" aria-label="Filtrer les recettes">
+          <button
+            type="button"
+            [attr.aria-pressed]="filter() === 'all'"
+            (click)="filter.set('all')"
+          >
+            Toutes</button
+          ><button
+            type="button"
+            [attr.aria-pressed]="filter() === 'stock'"
+            (click)="filter.set('stock')"
+          >
+            Ingrédients repérés</button
+          ><button
+            type="button"
+            [attr.aria-pressed]="filter() === 'missing'"
+            (click)="filter.set('missing')"
+          >
+            À compléter
+          </button>
+        </div>
+        @if (filtered().length) {
+          <p class="results">
+            {{ filtered().length }} recette(s) adaptée(s) · quantités à vérifier
+          </p>
+          <div class="recipe-grid">
+            @for (match of displayed(); track match.recipe.id) {
+              <app-recipe-card
+                [match]="match"
+                (open)="selected.set(match.recipe)"
+              />
+            }
+          </div>
+          @if (displayed().length < filtered().length) {
+            <button
+              class="action show-more"
+              type="button"
+              (click)="limit.set(limit() + 12)"
+            >
+              Voir plus de recettes
+            </button>
+          }
+        } @else {
+          <div class="workspace__empty">
+            <h3>Aucune recette pour ces critères</h3>
+            <p>
+              Ajoutez vos produits ou ajustez vos préférences. Les produits
+              consommés, sans date ou dont la date est dépassée ne sont pas
+              utilisés.
+            </p>
+            <a routerLink="/produits" class="action">Voir mes produits</a>
+          </div>
+        }
+      </section>
+      <aside class="shopping" aria-labelledby="shopping-title">
+        <h2 id="shopping-title">À compléter pour la semaine</h2>
+        <p>
+          Uniquement les ingrédients manquants des repas compatibles de votre
+          planning. Regardez vos réserves avant d’acheter.
+        </p>
+        @if (planner.shopping().length) {
+          <ul>
+            @for (entry of planner.shopping(); track entry.ingredient.id) {
+              <li>
+                <strong>{{ entry.ingredient.name }}</strong
+                ><span
+                  >{{ amount(entry.amount) }} {{ entry.ingredient.unit }} ·
+                  {{ entry.meals }} repas</span
+                >
+              </li>
+            }
+          </ul>
+        } @else {
+          <p class="shopping__empty">
+            {{
+              planner.slots().length
+                ? 'Aucun ingrédient manquant repéré pour les repas compatibles. Vérifiez les quantités disponibles.'
+                : 'Prévoyez vos repas pour regrouper les ingrédients à compléter ici.'
+            }}
+          </p>
+        }
+        <p class="note">
+          Les achats ne sont jamais ajoutés automatiquement au stock.
+        </p>
+      </aside>
+    </div>
+  }
+</div>
+@if (editingPreferences()) {
+  <app-recipe-preferences
+    [preferences]="planner.preferences()"
+    [saving]="planner.busy()"
+    [error]="planner.error()"
+    (save)="savePreferences($event)"
+    (cancel)="editingPreferences.set(false)"
+  />
+}
+@if (selected(); as recipe) {
+  <app-recipe-detail
+    [recipe]="recipe"
+    [preferences]="planner.preferences()"
+    [products]="inventory.products()"
+    [week]="planner.week()"
+    [slots]="planner.slots()"
+    [initialDestination]="choosing()"
+    [saving]="planner.busy()"
+    [error]="planner.error()"
+    (place)="place($event)"
+    (cancel)="selected.set(null)"
+  />
+}

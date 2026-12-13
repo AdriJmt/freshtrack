@@ -1,3 +1,4 @@
+@use 'styles/abstracts/motion' as motion;
 @use 'styles/abstracts/variables' as v;
 .stats {
   display: grid;
@@ -12,6 +13,7 @@
     background: v.$color-surface;
     color: v.$color-text;
     text-decoration: none;
+    @include motion.surface;
     > span {
       display: flex;
       justify-content: space-between;

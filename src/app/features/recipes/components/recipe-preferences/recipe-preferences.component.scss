@@ -1,0 +1,80 @@
+@use 'styles/abstracts/variables' as v;
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: v.$spacing-md;
+}
+label {
+  display: grid;
+  gap: v.$spacing-sm;
+  font-weight: 600;
+}
+input:not([type='checkbox']) {
+  height: v.$input-height-sm;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid v.$color-border;
+  border-radius: v.$radius-sm;
+  padding: 0 v.$spacing-sm;
+  background: v.$color-surface;
+  color: v.$color-text;
+}
+app-select {
+  font-weight: 400;
+  min-width: 0;
+}
+p {
+  margin: v.$spacing-sm 0 v.$spacing-md;
+}
+.muted {
+  color: v.$color-text-muted;
+  font-weight: 400;
+}
+.allergies {
+  margin: v.$spacing-lg 0;
+}
+legend {
+  font-weight: 600;
+}
+.allergies__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: v.$spacing-sm;
+}
+.allergies__grid label {
+  display: flex;
+  align-items: center;
+  gap: v.$spacing-sm;
+  font-weight: 400;
+}
+input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: v.$color-primary;
+}
+.error {
+  color: v.$color-danger;
+}
+button {
+  border: 1px solid v.$color-border;
+  color: v.$color-text;
+  background: v.$color-surface;
+  cursor: pointer;
+}
+.primary {
+  background: v.$color-primary;
+  border-color: v.$color-primary;
+  color: v.$color-surface;
+}
+@media (max-width: v.$breakpoint-small) {
+  .fields {
+    grid-template-columns: 1fr;
+  }
+}

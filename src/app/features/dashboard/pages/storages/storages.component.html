@@ -7,11 +7,10 @@
     <div class="workspace__actions">
       <button
         class="action action--primary"
-        (click)="editor.open({ type: 'FRIDGE' })"
+        type="button"
+        (click)="editor.open({})"
       >
-        ＋ Réfrigérateur</button
-      ><button class="action" (click)="editor.open({ type: 'CUPBOARD' })">
-        ＋ Placard
+        ＋ Ajouter un stockage
       </button>
     </div>
   </header>
@@ -22,7 +21,11 @@
     </div>
   }
   @if (inventory.loading()) {
-    <app-content-skeleton variant="storages" label="Chargement des stockages" [count]="6" />
+    <app-content-skeleton
+      variant="storages"
+      label="Chargement des stockages"
+      [count]="6"
+    />
   } @else if (!inventory.error()) {
     @if (inventory.storages().length) {
       <div class="workspace__results">
@@ -43,8 +46,8 @@
       <div class="workspace__empty">
         <h2>Un espace pour vos premières réserves</h2>
         <p>
-          Utilisez les boutons ci-dessus pour créer votre réfrigérateur ou votre
-          placard.
+          Créez votre premier stockage, puis choisissez son type dans le
+          formulaire.
         </p>
       </div>
     }
@@ -60,13 +63,13 @@
   />
 }
 @if (editor.mode() === 'delete') {
-  <app-confirm-delete-modal
-    title="Supprimer ce stockage ?"
-    description="Les produits qu’il contient seront également supprimés. Cette action est irréversible."
-    [itemName]="editor.selected()?.name ?? ''"
+  <app-storage-delete-modal
+    [storage]="editor.selected()!"
+    [storages]="inventory.storages()"
+    [products]="inventory.products()"
     [deleting]="editor.busy()"
     [errorMessage]="editor.error()"
-    (confirm)="editor.delete()"
+    (confirm)="editor.delete($event)"
     (cancel)="editor.close()"
   />
 }

@@ -4,7 +4,7 @@ import { StorageEditor } from '../../services/storage-editor.service';
 import { ContentSkeletonComponent } from '../../../../shared/ui/content-skeleton/content-skeleton.component';
 import { StorageCardComponent } from '../../components/storage-card/storage-card.component';
 import { StorageFormModalComponent } from '../../components/storage-form-modal/storage-form-modal.component';
-import { ConfirmDeleteModalComponent } from '../../components/confirm-delete-modal/confirm-delete-modal.component';
+import { StorageDeleteModalComponent } from '../../components/storage-delete-modal/storage-delete-modal.component';
 @Component({
   selector: 'app-storages',
   providers: [StorageEditor],
@@ -12,7 +12,7 @@ import { ConfirmDeleteModalComponent } from '../../components/confirm-delete-mod
     ContentSkeletonComponent,
     StorageCardComponent,
     StorageFormModalComponent,
-    ConfirmDeleteModalComponent,
+    StorageDeleteModalComponent,
   ],
   templateUrl: './storages.component.html',
   styleUrl: './storages.component.scss',

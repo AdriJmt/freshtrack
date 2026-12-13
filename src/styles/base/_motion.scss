@@ -1,0 +1,119 @@
+@use '../abstracts/variables' as v;
+
+// Keep feedback consistent without ever animating dimensions or moving the camera.
+button,
+.action,
+.button {
+  transition:
+    background-color v.$motion-fast ease,
+    border-color v.$motion-fast ease,
+    box-shadow v.$motion-base v.$motion-ease,
+    color v.$motion-fast ease,
+    opacity v.$motion-fast ease,
+    scale v.$motion-fast v.$motion-ease;
+}
+input:not([type='checkbox']):not([type='radio']),
+textarea {
+  transition:
+    border-color v.$motion-fast ease,
+    box-shadow v.$motion-fast ease,
+    background-color v.$motion-fast ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  button:not(:disabled):active,
+  a.action:active,
+  a.button:active {
+    scale: 0.98;
+  }
+
+  // Opacity-only at page level preserves fixed-position controls and sticky headers.
+  .workspace {
+    animation: fresh-fade-in v.$motion-base ease-out;
+  }
+  .workspace__heading,
+  .auth-layout__content > * {
+    animation: fresh-reveal v.$motion-slow v.$motion-ease;
+  }
+
+  :is(.workspace__grid, .recipe-grid, .stats, .account-grid)
+    > :nth-child(-n + 8) {
+    animation: fresh-reveal v.$motion-slow v.$motion-ease backwards;
+  }
+  @for $index from 1 through 8 {
+    :is(.workspace__grid, .recipe-grid, .stats, .account-grid)
+      > :nth-child(#{$index}) {
+      animation-delay: ($index - 1) * 25ms;
+    }
+  }
+  .dashboard-columns > *,
+  .workspace__panel,
+  .workspace__filters,
+  app-alert,
+  .workspace__empty,
+  .scan-product,
+  .scan-success {
+    animation: fresh-reveal v.$motion-base v.$motion-ease;
+  }
+
+  // A discreet zoom inside the photograph leaves the recipe card's geometry unchanged.
+  .recipe-image__frame {
+    transition: transform v.$motion-slow v.$motion-ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .recipe-card:hover .recipe-image__frame {
+      transform: translateY(-50%) scale(1.035);
+    }
+    :is(.action--primary, .button--primary):not(:disabled):hover {
+      box-shadow: 0 4px 12px rgba(v.$color-primary-dark, 0.16);
+    }
+  }
+  .scan-progress li {
+    transition:
+      background-color v.$motion-base ease,
+      color v.$motion-base ease,
+      border-color v.$motion-base ease;
+  }
+  details[open] > :not(summary) {
+    animation: fresh-fade-in v.$motion-base ease;
+  }
+}
+
+// No forwards fill: transforms disappear after entry, so fixed children keep their coordinates.
+@keyframes fresh-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes fresh-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fresh-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes fresh-popover-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

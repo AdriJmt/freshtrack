@@ -1,4 +1,4 @@
-@use "../abstracts" as vars;
+@use '../abstracts' as vars;
 
 html {
   color-scheme: light;
@@ -8,6 +8,8 @@ body {
   color: vars.$color-text;
   background: vars.$color-background;
   font-family: vars.$font-family-base;
+  font-size: vars.$font-size-base;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -30,9 +32,34 @@ a {
   *,
   *::before,
   *::after {
-    scroll-behavior: auto;
-    animation-duration: 0.01ms;
-    animation-iteration-count: 1;
-    transition-duration: 0.01ms;
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+// Keep text controls consistent even when their label has a different font weight.
+:root {
+  --control-font-size: #{vars.$font-size-base};
+}
+input,
+textarea,
+select {
+  font-family: vars.$font-family-base;
+  font-size: var(--control-font-size);
+  font-weight: 400;
+  line-height: 1.25;
+}
+input::placeholder,
+textarea::placeholder {
+  font-family: inherit;
+  font-weight: 400;
+}
+@media (pointer: coarse) {
+  :root {
+    --control-font-size: #{vars.$font-size-md};
   }
 }

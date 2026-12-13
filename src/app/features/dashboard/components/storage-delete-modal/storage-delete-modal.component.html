@@ -1,0 +1,90 @@
+<app-modal
+  title="Supprimer ce stockage ?"
+  [busy]="deleting()"
+  (closed)="cancel.emit()"
+>
+  <p>
+    Vous allez supprimer <strong>{{ storage().name }}</strong
+    >.
+  </p>
+  @if (contents().length) {
+    <fieldset [disabled]="deleting()">
+      <legend>
+        Que faire des {{ contents().length }} références de ce stockage ?
+      </legend>
+      <label
+        class="choice"
+        [class.choice--selected]="mode() === 'MOVE_PRODUCTS'"
+      >
+        <input
+          type="radio"
+          name="storage-deletion-mode"
+          [checked]="mode() === 'MOVE_PRODUCTS'"
+          [disabled]="!destinations().length"
+          (change)="mode.set('MOVE_PRODUCTS')"
+        />
+        <span
+          >Déplacer les produits<small
+            >Conserver les produits et leur historique dans un autre
+            stockage.</small
+          ></span
+        >
+      </label>
+      @if (!destinations().length) {
+        <p class="muted">
+          Créez un autre stockage pour pouvoir y déplacer les produits.
+        </p>
+      }
+      @if (mode() === 'MOVE_PRODUCTS') {
+        <app-select
+          label="Stockage de destination"
+          placeholder="Choisir un stockage"
+          [options]="destinations()"
+          [(value)]="destination"
+          [disabled]="deleting()"
+        />
+      }
+      <label
+        class="choice"
+        [class.choice--selected]="mode() === 'DELETE_PRODUCTS'"
+      >
+        <input
+          type="radio"
+          name="storage-deletion-mode"
+          [checked]="mode() === 'DELETE_PRODUCTS'"
+          (change)="mode.set('DELETE_PRODUCTS')"
+        />
+        <span
+          >Supprimer tous les produits<small
+            >Le stockage, ses produits et leur historique seront définitivement
+            supprimés.</small
+          ></span
+        >
+      </label>
+    </fieldset>
+  } @else {
+    <p class="muted">Ce stockage est vide. Sa suppression est définitive.</p>
+  }
+  @if (errorMessage()) {
+    <app-alert type="error">{{ errorMessage() }}</app-alert>
+  }
+  <footer class="modal-footer">
+    <button type="button" [disabled]="deleting()" (click)="cancel.emit()">
+      Annuler
+    </button>
+    <button
+      type="button"
+      class="danger"
+      [disabled]="!valid()"
+      (click)="submit()"
+    >
+      {{
+        deleting()
+          ? 'Suppression…'
+          : mode() === 'MOVE_PRODUCTS'
+            ? 'Déplacer et supprimer le stockage'
+            : 'Supprimer'
+      }}
+    </button>
+  </footer>
+</app-modal>

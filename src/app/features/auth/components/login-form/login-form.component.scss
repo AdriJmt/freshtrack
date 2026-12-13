@@ -24,7 +24,7 @@
     p {
       margin: 0;
       color: vars.$color-text-muted;
-      font-size: 14px;
+      font-size: var(--control-font-size);
       line-height: 1.7;
     }
   }
@@ -47,7 +47,7 @@
     > input {
       width: 100%;
       min-width: 0;
-      height: 54px;
+      height: vars.$input-height;
       padding: 0 15px;
       border: 1px solid vars.$color-border;
       border-radius: vars.$radius-md;
@@ -55,7 +55,7 @@
       background: vars.$color-surface;
       color: vars.$color-text;
       font: inherit;
-      font-size: 14px;
+      font-size: var(--control-font-size);
       transition:
         border-color 160ms,
         box-shadow 160ms;
@@ -119,7 +119,7 @@
     justify-content: center;
     gap: 10px;
     width: 100%;
-    min-height: 54px;
+    min-height: vars.$input-height;
     margin-top: 2px;
     padding: 14px 20px;
     border: 0;
@@ -127,7 +127,7 @@
     background: vars.$color-primary;
     color: vars.$color-surface;
     font: inherit;
-    font-size: 14px;
+    font-size: vars.$font-size-base;
     font-weight: 650;
     cursor: pointer;
     transition:

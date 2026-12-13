@@ -1,0 +1,44 @@
+@use 'styles/abstracts/variables' as v;
+:host {
+  display: block;
+  margin: v.$spacing-md 0;
+}
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: v.$spacing-sm;
+  padding: v.$spacing-md;
+  border: 1px solid v.$color-border;
+  border-radius: v.$radius-sm;
+  background: v.$color-surface;
+  color: v.$color-text;
+  font-size: v.$font-size-sm;
+  line-height: 1.5;
+}
+.alert__content {
+  min-width: 0;
+  flex: 1;
+}
+.alert__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  font-weight: 700;
+}
+.alert--info,
+.alert--success {
+  background: v.$color-primary-light;
+  color: v.$color-primary-dark;
+}
+.alert--warning {
+  background: v.$color-warning-background;
+  border-color: v.$color-warning-border;
+  color: v.$color-warning;
+}
+.alert--error {
+  background: rgba(v.$color-danger, 0.05);
+  border-color: rgba(v.$color-danger, 0.3);
+  color: v.$color-danger;
+}

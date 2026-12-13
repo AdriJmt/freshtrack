@@ -26,7 +26,19 @@
       variant="stats"
       label="Chargement des statistiques"
       [count]="5"
-    /><div class="dashboard-columns"><app-content-skeleton variant="products" label="Chargement des produits à surveiller" [count]="6" /><app-content-skeleton variant="storages" columns="single" label="Chargement des stockages" [count]="2" /></div>
+    />
+    <div class="dashboard-columns">
+      <app-content-skeleton
+        variant="products"
+        label="Chargement des produits à surveiller"
+        [count]="6"
+      /><app-content-skeleton
+        variant="storages"
+        columns="single"
+        label="Chargement des stockages"
+        [count]="inventory.storages().length || 3"
+      />
+    </div>
   } @else if (!inventory.error()) {
     <app-dashboard-stats
       [products]="inventory.products()"
@@ -39,11 +51,10 @@
         <div class="onboarding-actions">
           <button
             class="action action--primary"
-            (click)="editor.open({ type: 'FRIDGE' })"
+            type="button"
+            (click)="editor.open({})"
           >
-            Créer un réfrigérateur</button
-          ><button class="action" (click)="editor.open({ type: 'CUPBOARD' })">
-            Créer un placard
+            Créer un stockage
           </button>
         </div>
       </div>
@@ -55,7 +66,7 @@
         /><app-storage-widget
           [storages]="inventory.storages()"
           [summaries]="inventory.summaries()"
-          (addStorage)="editor.open({ type: $event })"
+          (addStorage)="editor.open({})"
           (editStorage)="editor.open($event)"
           (deleteStorage)="editor.open($event, 'delete')"
         />
@@ -80,13 +91,13 @@
   />
 }
 @if (editor.mode() === 'delete') {
-  <app-confirm-delete-modal
-    title="Supprimer ce stockage ?"
-    description="Les produits qu’il contient seront également supprimés. Cette action est irréversible."
-    [itemName]="editor.selected()?.name ?? ''"
+  <app-storage-delete-modal
+    [storage]="editor.selected()!"
+    [storages]="inventory.storages()"
+    [products]="inventory.products()"
     [deleting]="editor.busy()"
     [errorMessage]="editor.error()"
-    (confirm)="editor.delete()"
+    (confirm)="editor.delete($event)"
     (cancel)="editor.close()"
   />
 }

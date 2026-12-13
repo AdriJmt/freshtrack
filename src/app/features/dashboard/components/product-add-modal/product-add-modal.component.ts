@@ -1,3 +1,4 @@
+import { NotificationService } from '../../../../core/notifications/notification.service';
 import { ManualProductSubmission } from '../../../inventory/types/product-form';
 import { ModalComponent } from '../../../../shared/ui/modal/modal.component';
 import { Component, inject, input, output, signal } from '@angular/core';
@@ -26,6 +27,7 @@ export type ProductAddMode = 'manual' | 'scan';
   styleUrl: './product-add-modal.component.scss',
 })
 export class ProductAddModalComponent {
+  private readonly notifications = inject(NotificationService);
   private readonly feedback = inject(ScanFeedbackService);
   private readonly productService = inject(ProductService);
 
@@ -84,8 +86,16 @@ export class ProductAddModalComponent {
     this.errorMessage.set(null);
 
     try {
-      await firstValueFrom(
-        this.productService.createProducts(data.storageId, data.products),
+      await this.notifications.track(
+        () =>
+          firstValueFrom(
+            this.productService.createProducts(data.storageId, data.products),
+          ),
+        {
+          pending: 'Ajout des produits…',
+          success: 'Produits ajoutés à votre stock.',
+          error: 'Impossible d’ajouter les produits.',
+        },
       );
 
       this.productsAdded.emit();

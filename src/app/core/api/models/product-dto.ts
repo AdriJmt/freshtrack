@@ -3,7 +3,15 @@
 
 export interface ProductDto {
   barcode?: string;
+
+  /**
+   * Date de consommation complète du lot
+   */
   consumedAt?: string;
+
+  /**
+   * Cumul des articles consommés
+   */
   consumedQuantity?: number;
   createdAt?: string;
   expiryDate?: string;
@@ -11,7 +19,7 @@ export interface ProductDto {
   name?: string;
 
   /**
-   * Nombre d’articles
+   * Quantité enregistrée, y compris les articles déjà consommés
    */
   quantity?: number;
   storageId?: string;

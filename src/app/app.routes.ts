@@ -67,6 +67,14 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'recettes',
+        title: 'Mes recettes | FreshTrack',
+        loadComponent: () =>
+          import('./features/recipes/pages/recipes/recipes.component').then(
+            (m) => m.RecipesComponent,
+          ),
+      },
+      {
         path: 'compte',
         title: 'Mon compte | FreshTrack',
         loadComponent: () =>

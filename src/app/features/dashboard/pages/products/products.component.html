@@ -77,7 +77,8 @@
       <div class="workspace__grid">
         @for (product of filtered(); track product.id) {
           <app-product-card
-            [product]="product" [history]="expiry() === 'consumed'"
+            [product]="product"
+            [history]="expiry() === 'consumed'"
             [storageName]="
               inventory.storageNames().get(product.storageId) ?? 'Stockage'
             "
@@ -144,4 +145,12 @@
   />
 }
 
-@if (mode() === 'consume' && selected()) { <app-consume-product-modal [product]="selected()!" [busy]="busy()" [error]="error()" (cancel)="close()" (confirm)="consume($event)" /> }
+@if (mode() === 'consume' && selected()) {
+  <app-consume-product-modal
+    [product]="selected()!"
+    [busy]="busy()"
+    [error]="error()"
+    (cancel)="close()"
+    (confirm)="consume($event)"
+  />
+}

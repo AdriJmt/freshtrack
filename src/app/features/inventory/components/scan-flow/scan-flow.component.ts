@@ -1,3 +1,4 @@
+import { NotificationService } from '../../../../core/notifications/notification.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ProductImageComponent } from '../../../../shared/ui/product-image/product-image.component';
 import { SelectComponent } from '../../../../shared/ui/select/select.component';
@@ -21,6 +22,7 @@ import { ExpiryDateReaderComponent } from '../expiry-date-reader/expiry-date-rea
   styleUrl: './scan-flow.component.scss',
 })
 export class ScanFlowComponent implements OnDestroy {
+  private readonly notifications = inject(NotificationService);
   private readonly service = inject(ProductService);
   private readonly sessions = inject(ScanSessionService);
   readonly initialStorageId = input('');
@@ -101,9 +103,11 @@ export class ScanFlowComponent implements OnDestroy {
         name: this.name.trim(), barcode: this.barcode.trim() || undefined, expiryDate: this.expiryDate,
         quantity: this.quantity,
       };
-      await firstValueFrom(this.scanToken()
+      await this.notifications.track(() => firstValueFrom(this.scanToken()
         ? this.sessions.add(this.scanToken(), this.storageId, product)
-        : this.service.createProducts(this.storageId, [product]));
+        : this.service.createProducts(this.storageId, [product])), {
+          pending: 'Rangement du produit…', success: 'Produit ajouté au stockage.', error: 'Impossible de ranger le produit.',
+        });
       this.message.set('');
       this.step.set('success');
       this.productsAdded.emit();

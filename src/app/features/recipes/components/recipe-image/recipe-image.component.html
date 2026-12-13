@@ -1,0 +1,41 @@
+<div
+  class="recipe-image"
+  [class.recipe-image--loaded]="loaded()"
+  [class.recipe-image--failed]="failed()"
+>
+  @if (!failed()) {
+    <div class="recipe-image__frame">
+      <img
+        [src]="recipe().image.src"
+        [alt]="recipe().name"
+        width="1774"
+        height="887"
+        loading="lazy"
+        decoding="async"
+        [style.left.%]="-recipe().image.column * 100"
+        [style.top.%]="-recipe().image.row * 100"
+        (load)="loaded.set(true)"
+        (error)="failed.set(true)"
+      />
+    </div>
+  } @else {
+    <span
+      class="recipe-image__fallback"
+      role="img"
+      [attr.aria-label]="recipe().name + ' — illustration indisponible'"
+    >
+      <svg
+        viewBox="0 0 64 64"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <path
+          d="M10 32h44c0 12-9 21-22 21S10 44 10 32ZM23 57h18M24 23c-6-6 6-8 0-14m12 14c-6-6 6-8 0-14"
+        />
+      </svg>
+      <span>{{ recipe().name }}</span>
+    </span>
+  }
+</div>

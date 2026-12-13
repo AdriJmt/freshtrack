@@ -1,0 +1,60 @@
+@use 'styles/abstracts/variables' as v;
+p {
+  margin: 0 0 v.$spacing-md;
+}
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+legend {
+  margin-bottom: v.$spacing-sm;
+  font-weight: 600;
+}
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: v.$spacing-sm;
+  padding: v.$spacing-md;
+  margin: v.$spacing-sm 0;
+  border: 1px solid v.$color-border;
+  border-radius: v.$radius-sm;
+  cursor: pointer;
+}
+.choice--selected {
+  border-color: v.$color-primary;
+  background: v.$color-primary-light;
+}
+.choice input {
+  width: 16px;
+  height: 16px;
+  min-height: 0;
+  padding: 0;
+  margin: 2px 0 0;
+  flex-shrink: 0;
+  accent-color: v.$color-primary;
+}
+.choice small {
+  display: block;
+  margin-top: v.$spacing-xs;
+  color: v.$color-text-muted;
+  font-size: inherit;
+}
+.muted {
+  color: v.$color-text-muted;
+}
+.error {
+  color: v.$color-danger;
+}
+button {
+  border: 1px solid v.$color-border;
+  background: v.$color-surface;
+  color: v.$color-text;
+  cursor: pointer;
+}
+.danger {
+  background: v.$color-danger;
+  border-color: v.$color-danger;
+  color: v.$color-surface;
+}

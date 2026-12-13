@@ -1,0 +1,99 @@
+<app-modal
+  title="Mes préférences de recettes"
+  description="Des idées adaptées à vos goûts et à vos contraintes."
+  [busy]="saving()"
+  (closed)="cancel.emit()"
+>
+  <form #form="ngForm" (ngSubmit)="submit()">
+    <fieldset [disabled]="saving()">
+      <div class="fields">
+        <label
+          >Alimentation<app-select
+            label="Alimentation"
+            [options]="diets"
+            [value]="draft().diet"
+            (valueChange)="diet($event)"
+            [disabled]="saving()"
+        /></label>
+        <label
+          >Activité et sport<app-select
+            label="Activité et sport"
+            [options]="sports"
+            [value]="draft().sport"
+            (valueChange)="sport($event)"
+            [disabled]="saving()"
+        /></label>
+        <label
+          >Nombre de personnes<input
+            name="servings"
+            type="number"
+            min="1"
+            max="8"
+            step="1"
+            required
+            [ngModel]="draft().servings"
+            (ngModelChange)="update('servings', $event)"
+        /></label>
+        <label
+          >Temps de préparation<app-select
+            label="Temps de préparation"
+            [options]="durations"
+            [value]="'' + draft().maxMinutes"
+            (valueChange)="duration($event)"
+            [disabled]="saving()"
+        /></label>
+      </div>
+      <p class="muted">
+        Les options sport orientent les propositions ; elles ne calculent pas
+        vos besoins nutritionnels personnels.
+      </p>
+      <fieldset class="allergies">
+        <legend>Mes allergies</legend>
+        <p class="muted">
+          Les recettes contenant ces allergènes seront exclues.
+        </p>
+        <div class="allergies__grid">
+          @for (allergen of allergens; track allergen.value) {
+            <label
+              ><input
+                type="checkbox"
+                [checked]="draft().allergies.includes(allergen.value)"
+                (change)="toggleAllergy(allergen.value)"
+              />{{ allergen.label }}</label
+            >
+          }
+        </div>
+      </fieldset>
+      <label
+        >Autres ingrédients à éviter<input
+          name="excluded"
+          maxlength="1200"
+          placeholder="Ex. : champignons, poivrons"
+          [ngModel]="excluded()"
+          (ngModelChange)="excluded.set($event)"
+      /></label>
+      <p class="muted">
+        Séparez les ingrédients par des virgules (20 maximum). Vérifiez toujours
+        les étiquettes et les traces possibles : les noms de vos produits ne
+        donnent pas leur composition complète.
+      </p>
+    </fieldset>
+    @if (validationError()) {
+      <app-alert type="error">{{ validationError() }}</app-alert>
+    }
+    @if (error()) {
+      <app-alert type="error">{{ error() }}</app-alert>
+    }
+    <footer class="modal-footer">
+      <button type="button" [disabled]="saving()" (click)="cancel.emit()">
+        Annuler</button
+      ><button
+        class="primary"
+        type="submit"
+        [disabled]="saving() || form.invalid"
+      >
+        {{ saving() ? 'Enregistrement…' : 'Enregistrer mes préférences' }}
+      </button>
+    </footer>
+  </form>
+</app-modal>

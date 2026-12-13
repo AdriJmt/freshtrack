@@ -1,0 +1,76 @@
+@use 'styles/abstracts/variables' as v;
+:host {
+  display: block;
+}
+.recipe-image {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: v.$color-primary-light;
+  isolation: isolate;
+}
+// Each atlas cell is 4:3; the outer frame crops vertically for a wide card photo.
+.recipe-image__frame {
+  position: absolute;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  top: 50%;
+  transform: translateY(-50%);
+}
+img {
+  position: absolute;
+  display: block;
+  width: 300%;
+  height: 200%;
+  max-width: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.recipe-image--loaded img {
+  opacity: 1;
+}
+.recipe-image:not(.recipe-image--loaded):not(.recipe-image--failed)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(v.$color-surface, 0.45) 50%,
+    transparent 80%
+  );
+  animation: recipe-photo-loading 1.6s ease-in-out infinite;
+}
+.recipe-image__fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: v.$spacing-sm;
+  padding: v.$spacing-md;
+  color: v.$color-primary;
+  text-align: center;
+  font-size: v.$font-size-sm;
+}
+.recipe-image__fallback svg {
+  width: 52px;
+  height: 52px;
+}
+@keyframes recipe-photo-loading {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  img {
+    transition: none;
+  }
+  .recipe-image::after {
+    animation: none !important;
+  }
+}

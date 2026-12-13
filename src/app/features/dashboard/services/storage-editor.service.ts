@@ -1,12 +1,14 @@
+import { NotificationService } from '../../../core/notifications/notification.service';
 import { inject, Injectable, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { StorageDto } from '../../../core/api/models';
+import { StorageDto, StorageDeletionDto } from '../../../core/api/models';
 import { StorageService } from '../../../core/services/storage.service';
 import { InventoryStore } from '../../inventory/services/inventory-store.service';
 
 /** A separate instance per page owns only storage editing and its dialog state. */
 @Injectable()
 export class StorageEditor {
+  private readonly notifications = inject(NotificationService);
   private readonly api = inject(StorageService);
   private readonly inventory = inject(InventoryStore);
   readonly selected = signal<StorageDto | null>(null);
@@ -32,16 +34,11 @@ export class StorageEditor {
       else await firstValueFrom(this.api.createStorage(data));
     });
   }
-  async delete(): Promise<void> {
+  async delete(deletion: StorageDeletionDto): Promise<void> {
     const id = this.selected()?.id;
     if (id)
       await this.perform(() =>
-        firstValueFrom(
-          this.api.deleteStorage(id, {
-            mode: 'DELETE_PRODUCTS',
-            productDestinations: {},
-          }),
-        ),
+        firstValueFrom(this.api.deleteStorage(id, deletion)),
       );
   }
   private async perform(action: () => Promise<unknown>): Promise<void> {
@@ -49,7 +46,11 @@ export class StorageEditor {
     this.busy.set(true);
     this.error.set('');
     try {
-      await action();
+      await this.notifications.track(action, {
+        pending: 'Mise à jour du stockage…',
+        success: 'Stockage mis à jour.',
+        error: 'Impossible de mettre à jour le stockage.',
+      });
       this.mode.set(null);
       this.selected.set(null);
       await this.inventory.load(true);

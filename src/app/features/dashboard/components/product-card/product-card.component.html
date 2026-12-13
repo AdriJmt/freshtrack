@@ -1,5 +1,6 @@
 <article
-  class="product-card" [class.product-card--consumed]="history() || remaining() === 0"
+  class="product-card"
+  [class.product-card--consumed]="history() || remaining() === 0"
   [class.product-card--unknown]="expiry().status === 'unknown'"
   [class.product-card--expired]="expiry().status === 'expired'"
   [class.product-card--soon]="expiry().status === 'soon'"
@@ -25,8 +26,20 @@
     </div>
   </div>
   <div class="product-card__date">
-    <span>{{ history() ? (remaining() > 0 ? 'Partiellement consommé' : 'Consommé') : expiry().label }}</span
-    ><strong>{{ history() ? (remaining() > 0 ? remaining() + ' en réserve' : 'Retiré des réserves') : expiry().summary }}</strong>
+    <span>{{
+      history()
+        ? remaining() > 0
+          ? 'Partiellement consommé'
+          : 'Consommé'
+        : expiry().label
+    }}</span
+    ><strong>{{
+      history()
+        ? remaining() > 0
+          ? remaining() + ' en réserve'
+          : 'Retiré des réserves'
+        : expiry().summary
+    }}</strong>
   </div>
   <footer>
     @if (product().barcode) {
@@ -39,14 +52,21 @@
     @if (editable()) {
       <div class="product-card__actions">
         @if (remaining() > 0) {
-          <button class="product-card__consume" type="button" (click)="consume.emit(product())" [attr.aria-label]="'Marquer ' + product().name + ' comme consommé'">Consommé</button>
-        <button
-          type="button"
-          (click)="edit.emit(product())"
-          [attr.aria-label]="'Modifier ' + product().name"
-        >
-          Modifier
-        </button>
+          <button
+            class="product-card__consume"
+            type="button"
+            (click)="consume.emit(product())"
+            [attr.aria-label]="'Marquer ' + product().name + ' comme consommé'"
+          >
+            Consommé
+          </button>
+          <button
+            type="button"
+            (click)="edit.emit(product())"
+            [attr.aria-label]="'Modifier ' + product().name"
+          >
+            Modifier
+          </button>
         }
         <button
           class="product-card__delete"

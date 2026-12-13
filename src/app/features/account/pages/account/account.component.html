@@ -7,7 +7,11 @@
     </div>
   </header>
   @if (loading()) {
-    <app-content-skeleton variant="account" label="Chargement de votre compte" [count]="2" />
+    <app-content-skeleton
+      variant="account"
+      label="Chargement de votre compte"
+      [count]="2"
+    />
   } @else if (loadError()) {
     <div class="workspace__error" role="alert">
       {{ loadError()
@@ -47,7 +51,7 @@
             </p>
           </div>
           @if (profileError()) {
-            <p class="error" role="alert">{{ profileError() }}</p>
+            <app-alert type="error">{{ profileError() }}</app-alert>
           }
           @if (saved()) {
             <p class="success" role="status">Votre profil a été mis à jour.</p>
@@ -106,7 +110,7 @@
             <p class="error">Les deux mots de passe ne correspondent pas.</p>
           }
           @if (passwordError()) {
-            <p class="error" role="alert">{{ passwordError() }}</p>
+            <app-alert type="error">{{ passwordError() }}</app-alert>
           }
           <button
             class="action action--primary"
@@ -125,5 +129,28 @@
         </form>
       </section>
     </div>
+    <section class="workspace__panel account-danger">
+      <h2>Supprimer mon compte</h2>
+      <p>
+        Cette action supprime définitivement votre compte, vos stockages et tous
+        vos produits.
+      </p>
+      <button
+        class="action"
+        type="button"
+        (click)="deletionError.set(''); deletingOpen.set(true)"
+      >
+        Supprimer mon compte
+      </button>
+    </section>
   }
 </div>
+
+@if (deletingOpen()) {
+  <app-delete-account-modal
+    [busy]="deleting()"
+    [error]="deletionError()"
+    (confirm)="deleteAccount($event)"
+    (cancel)="deletingOpen.set(false)"
+  />
+}

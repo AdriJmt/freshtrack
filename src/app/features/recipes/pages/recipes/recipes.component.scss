@@ -1,0 +1,283 @@
+@use 'styles/abstracts/variables' as v;
+h2 {
+  margin: 0;
+  font-size: v.$font-size-lg;
+  letter-spacing: -0.3px;
+}
+.preferences-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: v.$spacing-sm;
+  margin-bottom: v.$spacing-lg;
+}
+.preferences-summary span {
+  padding: v.$spacing-xs v.$spacing-sm;
+  background: v.$color-surface;
+  border: 1px solid v.$color-border;
+  border-radius: v.$radius-sm;
+  color: v.$color-text-muted;
+  font-size: v.$font-size-sm;
+}
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: v.$spacing-md;
+  margin-bottom: v.$spacing-md;
+}
+.section-heading p {
+  font-size: v.$font-size-sm;
+  color: v.$color-text-muted;
+  margin: v.$spacing-xs 0 0;
+}
+.week {
+  margin-bottom: v.$spacing-xl;
+}
+.week-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: v.$spacing-sm;
+  margin-bottom: v.$spacing-md;
+}
+.week-nav > div {
+  display: flex;
+  gap: v.$spacing-sm;
+  align-items: center;
+}
+.week-nav strong {
+  font-size: v.$font-size-sm;
+}
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: v.$button-height-sm;
+  height: v.$button-height-sm;
+  border: 1px solid v.$color-border;
+  border-radius: v.$radius-sm;
+  background: v.$color-surface;
+  color: v.$color-text;
+  cursor: pointer;
+}
+.week-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: v.$spacing-sm;
+}
+.day {
+  background: v.$color-surface;
+  border: 1px solid v.$color-border;
+  border-radius: v.$radius-md;
+  overflow: hidden;
+}
+.day h3 {
+  font-size: v.$font-size-sm;
+  font-weight: 600;
+  margin: 0;
+  padding: v.$spacing-sm;
+  background: v.$color-primary-light;
+  color: v.$color-primary-dark;
+}
+.day--past h3 {
+  color: v.$color-text-muted;
+  background: v.$color-background;
+}
+.meal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: v.$spacing-sm;
+  min-height: 145px;
+  padding: v.$spacing-sm;
+}
+.meal + .meal {
+  border-top: 1px solid v.$color-border;
+}
+.meal__label {
+  color: v.$color-text-muted;
+  font-size: v.$font-size-xs;
+}
+.meal__recipe {
+  padding: 0;
+  text-align: left;
+  line-height: 1.45;
+  font-weight: 600;
+}
+.meal__recipe,
+.meal__empty,
+.text-button {
+  border: 0;
+  color: v.$color-primary;
+  background: transparent;
+  font-family: v.$font-family-base;
+  font-size: v.$font-size-sm;
+  cursor: pointer;
+}
+.meal__empty {
+  padding: v.$spacing-sm 0;
+  text-align: left;
+}
+.meal small {
+  color: v.$color-text-muted;
+  font-size: v.$font-size-xs;
+}
+.meal .text-button {
+  margin-top: auto;
+  padding: 0;
+  text-decoration: underline;
+}
+.meal--blocked {
+  background: v.$color-warning-background;
+}
+.meal strong {
+  font-size: v.$font-size-sm;
+  color: v.$color-warning;
+}
+.note {
+  font-size: v.$font-size-sm;
+  line-height: 1.5;
+  color: v.$color-text-muted;
+}
+.recipe-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: v.$spacing-lg;
+  align-items: start;
+}
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  gap: v.$spacing-md;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: v.$spacing-sm;
+  margin: v.$spacing-md 0;
+}
+.filters button {
+  border: 1px solid v.$color-border;
+  padding: v.$spacing-sm v.$spacing-md;
+  border-radius: v.$radius-sm;
+  background: v.$color-surface;
+  color: v.$color-text-muted;
+  font: 500 v.$font-size-sm v.$font-family-base;
+  cursor: pointer;
+}
+.filters button[aria-pressed='true'] {
+  color: v.$color-primary-dark;
+  background: v.$color-primary-light;
+  border-color: v.$color-primary;
+}
+.results {
+  color: v.$color-text-muted;
+  font-size: v.$font-size-sm;
+}
+.show-more {
+  margin-top: v.$spacing-md;
+}
+.feedback {
+  background: v.$color-primary-light;
+  color: v.$color-primary-dark;
+  padding: v.$spacing-md;
+  border-radius: v.$radius-sm;
+  font-size: v.$font-size-sm;
+  margin-bottom: v.$spacing-md;
+}
+.shopping {
+  border: 1px solid v.$color-border;
+  border-radius: v.$radius-lg;
+  background: v.$color-surface;
+  padding: v.$spacing-lg;
+}
+.shopping h2 {
+  font-size: v.$font-size-md;
+}
+.shopping p {
+  font-size: v.$font-size-sm;
+  line-height: 1.5;
+  color: v.$color-text-muted;
+}
+.shopping ul {
+  padding: 0;
+  margin: v.$spacing-md 0;
+  list-style: none;
+}
+.shopping li {
+  display: grid;
+  gap: v.$spacing-xs;
+  padding: v.$spacing-sm 0;
+  border-top: 1px solid v.$color-border;
+  font-size: v.$font-size-sm;
+}
+.shopping li span {
+  color: v.$color-text-muted;
+}
+.week-skeleton {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: v.$spacing-sm;
+  margin-bottom: v.$spacing-xl;
+}
+.week-skeleton > div {
+  border: 1px solid v.$color-border;
+  background: v.$color-surface;
+  border-radius: v.$radius-md;
+  padding: v.$spacing-sm;
+}
+.week-skeleton i,
+.week-skeleton span {
+  display: block;
+  border-radius: v.$radius-sm;
+  background: v.$color-primary-light;
+}
+.week-skeleton i {
+  height: 20px;
+  margin-bottom: v.$spacing-md;
+}
+.week-skeleton span {
+  height: 125px;
+  margin-bottom: v.$spacing-sm;
+}
+@media (max-width: v.$breakpoint-tablet) {
+  .recipe-layout {
+    grid-template-columns: 1fr;
+  }
+  .week-grid,
+  .week-skeleton {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: v.$breakpoint-mobile) {
+  .section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .week-grid,
+  .week-skeleton {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .meal {
+    min-height: 130px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .week-skeleton span {
+    animation: recipe-pulse 1.5s ease-in-out infinite alternate;
+  }
+  @keyframes recipe-pulse {
+    to {
+      opacity: 0.4;
+    }
+  }
+}
+
+.meal {
+  transition: background-color v.$motion-base ease;
+}
+.week[aria-busy='true'] .week-grid {
+  opacity: 0.65;
+}
+.week-grid {
+  transition: opacity v.$motion-fast ease;
+}

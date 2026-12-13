@@ -2,19 +2,19 @@ import { remainingQuantity } from '../utils/product-quantity';
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { ProductDto, StorageDto } from '../../../core/api/models';
-import { ProductService } from '../../../core/services/product.service';
-import { StorageService } from '../../../core/services/storage.service';
+import { InventoryService } from '../../../core/services/inventory.service';
 import { StorageSummary } from '../types/storage-summary';
 import { expiryInfo } from '../utils/product-expiry';
 
 /** One inventory snapshot feeds pages, counts and storage previews. */
 @Injectable()
 export class InventoryStore {
-  private readonly storageApi = inject(StorageService);
-  private readonly productApi = inject(ProductService);
+  private readonly api = inject(InventoryService);
   readonly storages = signal<StorageDto[]>([]);
   readonly products = signal<ProductDto[]>([]);
-  readonly activeProducts = computed(() => this.products().filter(product => remainingQuantity(product) > 0));
+  readonly activeProducts = computed(() =>
+    this.products().filter((product) => remainingQuantity(product) > 0),
+  );
   readonly loading = signal(false);
   readonly error = signal('');
   private pending?: Promise<void>;
@@ -32,20 +32,23 @@ export class InventoryStore {
   readonly summaries = computed(() => {
     const result = new Map<string, StorageSummary>();
     for (const storage of this.storages()) {
-      const products = this.products().filter(
-        (product) => product.storageId === storage.id && remainingQuantity(product) > 0,
-      );
-      result.set(storage.id!, {
-        references: products.length,
-        quantity: products.reduce(
-          (sum, product) => sum + remainingQuantity(product),
-          0,
-        ),
-        urgent: products.filter((product) =>
-          ['expired', 'soon'].includes(expiryInfo(product.expiryDate).status),
-        ).length,
-        preview: products.slice(0, 3),
-      });
+      if (storage.id)
+        result.set(storage.id, {
+          references: 0,
+          quantity: 0,
+          urgent: 0,
+          preview: [],
+        });
+    }
+    // Group once instead of scanning the complete product list again for every storage.
+    for (const product of this.activeProducts()) {
+      const summary = result.get(product.storageId ?? '');
+      if (!summary) continue;
+      summary.references++;
+      summary.quantity += remainingQuantity(product);
+      if (['expired', 'soon'].includes(expiryInfo(product.expiryDate).status))
+        summary.urgent++;
+      if (summary.preview.length < 3) summary.preview.push(product);
     }
     return result;
   });
@@ -62,17 +65,10 @@ export class InventoryStore {
     this.loading.set(true);
     this.error.set('');
     try {
-      const storages = await firstValueFrom(this.storageApi.getAllStorages());
-      const lists = await Promise.all(
-        storages
-          .filter((storage) => storage.id)
-          .map((storage) =>
-            firstValueFrom(this.productApi.getProductsFromStorage(storage.id!)),
-          ),
-      );
-      // Publish together so statistics never describe a partially loaded inventory.
-      this.storages.set(storages);
-      this.products.set(lists.flat());
+      const inventory = await firstValueFrom(this.api.getInventory());
+      // One response contains both collections, regardless of the number of storages.
+      this.storages.set(inventory.storages ?? []);
+      this.products.set(inventory.products ?? []);
       this.loadedAt = Date.now();
     } catch {
       this.error.set(

@@ -1,0 +1,34 @@
+@use 'styles/abstracts/variables' as v;
+form {
+  display: grid;
+  gap: v.$spacing-sm;
+}
+p {
+  line-height: 1.6;
+}
+label {
+  font-weight: 600;
+}
+.acknowledgement {
+  display: flex;
+  align-items: flex-start;
+  gap: v.$spacing-sm;
+  margin-top: v.$spacing-md;
+  font-weight: 400;
+  line-height: 1.5;
+  input {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    margin: 1px 0 0;
+    accent-color: v.$color-danger;
+  }
+}
+.error {
+  color: v.$color-danger;
+}
+.danger {
+  color: v.$color-surface;
+  border-color: v.$color-danger;
+  background: v.$color-danger;
+}

@@ -76,3 +76,20 @@ form {
     grid-template-columns: 1fr;
   }
 }
+
+.account-danger {
+  max-width: 1060px;
+  border-color: rgba(v.$color-danger, 0.25);
+  h2 {
+    font-size: v.$font-size-base;
+    margin: 0 0 v.$spacing-sm;
+  }
+  p {
+    color: v.$color-text-muted;
+    font-size: v.$font-size-sm;
+  }
+  button {
+    color: v.$color-danger;
+    border-color: rgba(v.$color-danger, 0.3);
+  }
+}

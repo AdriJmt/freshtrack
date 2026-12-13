@@ -13,7 +13,11 @@ import { ManualProductFormComponent } from '../manual-product-form/manual-produc
 })
 export class ProductFormModalComponent {
   readonly product = input<ProductDto | null>(null);
-  readonly formProduct = computed(() => this.product() ? { ...this.product()!, quantity: remainingQuantity(this.product()!) } : null);
+  readonly formProduct = computed(() =>
+    this.product()
+      ? { ...this.product()!, quantity: remainingQuantity(this.product()!) }
+      : null,
+  );
   readonly storages = input.required<StorageDto[]>();
   readonly saving = input(false);
   readonly errorMessage = input<string | null>(null);

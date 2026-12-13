@@ -15,8 +15,10 @@ export class ExpiringWidgetComponent {
   readonly storageNames = input.required<Map<string | undefined, string>>();
   readonly priority = computed(() =>
     this.products()
-      .filter((product) =>
-        remainingQuantity(product) > 0 && ['expired', 'soon'].includes(expiryInfo(product.expiryDate).status),
+      .filter(
+        (product) =>
+          remainingQuantity(product) > 0 &&
+          ['expired', 'soon'].includes(expiryInfo(product.expiryDate).status),
       )
       .sort((a, b) => (a.expiryDate ?? '').localeCompare(b.expiryDate ?? ''))
       .slice(0, 6),

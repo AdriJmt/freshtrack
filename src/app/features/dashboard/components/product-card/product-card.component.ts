@@ -17,7 +17,9 @@ export class ProductCardComponent {
   readonly history = input(false);
   readonly editable = input(true);
   readonly remaining = computed(() => remainingQuantity(this.product()));
-  readonly shownQuantity = computed(() => this.history() ? this.product().consumedQuantity ?? 0 : this.remaining());
+  readonly shownQuantity = computed(() =>
+    this.history() ? (this.product().consumedQuantity ?? 0) : this.remaining(),
+  );
   readonly consume = output<ProductDto>();
   readonly edit = output<ProductDto>();
   readonly delete = output<ProductDto>();

@@ -25,6 +25,8 @@ export class LoginFormComponent {
     private readonly router: Router,
     private readonly route: ActivatedRoute,
   ) {
+    if (this.route.snapshot.queryParamMap.get('accountDeleted'))
+      this.successMessage = 'Votre compte et ses données ont été supprimés.';
     if (this.route.snapshot.queryParamMap.get('passwordUpdated'))
       this.successMessage =
         'Votre mot de passe a été modifié. Connectez-vous avec le nouveau.';

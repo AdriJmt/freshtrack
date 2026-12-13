@@ -8,7 +8,7 @@ import { DashboardStatsComponent } from '../../components/dashboard-stats/dashbo
 import { ExpiringWidgetComponent } from '../../components/expiring-widget/expiring-widget.component';
 import { StorageWidgetComponent } from '../../components/storage-widget/storage-widget.component';
 import { StorageFormModalComponent } from '../../components/storage-form-modal/storage-form-modal.component';
-import { ConfirmDeleteModalComponent } from '../../components/confirm-delete-modal/confirm-delete-modal.component';
+import { StorageDeleteModalComponent } from '../../components/storage-delete-modal/storage-delete-modal.component';
 @Component({
   selector: 'app-dashboard',
   providers: [StorageEditor],
@@ -19,7 +19,7 @@ import { ConfirmDeleteModalComponent } from '../../components/confirm-delete-mod
     ExpiringWidgetComponent,
     StorageWidgetComponent,
     StorageFormModalComponent,
-    ConfirmDeleteModalComponent,
+    StorageDeleteModalComponent,
   ],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss',

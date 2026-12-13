@@ -43,6 +43,11 @@
       line-height: 1.5;
     }
     button {
+      display: grid;
+      place-items: center;
+      padding: 0;
+      min-height: 0;
+      line-height: 1;
       flex-shrink: 0;
       width: 32px;
       height: 32px;
@@ -66,5 +71,22 @@
   .modal__header,
   .modal__body {
     padding: v.$spacing-md;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .modal[open] {
+    animation: fresh-dialog-in v.$motion-base v.$motion-ease;
+  }
+  .modal[open]::backdrop {
+    animation: fresh-fade-in v.$motion-base ease-out;
+  }
+  .modal__header button {
+    transition: background-color v.$motion-fast ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .modal__header button:hover {
+      background: v.$color-primary-light;
+    }
   }
 }

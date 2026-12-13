@@ -12,7 +12,7 @@ import { StorageCardComponent } from '../storage-card/storage-card.component';
 export class StorageWidgetComponent {
   readonly storages = input.required<StorageDto[]>();
   readonly summaries = input.required<Map<string, StorageSummary>>();
-  readonly addStorage = output<NonNullable<StorageDto['type']>>();
+  readonly addStorage = output<void>();
   readonly editStorage = output<StorageDto>();
   readonly deleteStorage = output<StorageDto>();
 }

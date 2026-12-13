@@ -18,11 +18,6 @@
     p { margin: 0; color: vars.$color-text-muted; line-height: 1.6; }
   }
 
-  &__eyebrow {
-    color: vars.$color-primary;
-    font-size: vars.$font-size-sm;
-    font-weight: 600;
-  }
 
   &__code {
     display: grid;

@@ -1,3 +1,4 @@
+import { NotificationService } from '../../../../core/notifications/notification.service';
 import { ConsumeProductModalComponent } from '../../../inventory/components/consume-product-modal/consume-product-modal.component';
 import { remainingQuantity } from '../../../inventory/utils/product-quantity';
 import {
@@ -43,6 +44,7 @@ import { ManualProductSubmission } from '../../../inventory/types/product-form';
   styleUrl: './products.component.scss',
 })
 export class ProductsComponent implements OnInit {
+  private readonly notifications = inject(NotificationService);
   readonly inventory = inject(InventoryStore);
   private readonly api = inject(ProductService);
   private readonly route = inject(ActivatedRoute);
@@ -77,14 +79,25 @@ export class ProductsComponent implements OnInit {
               .includes(search)) &&
           (this.storageId() === 'all' ||
             product.storageId === this.storageId()) &&
-          (this.expiry() === 'consumed' ? (product.consumedQuantity ?? 0) > 0 : remainingQuantity(product) > 0 && (this.expiry() === 'all' || expiryInfo(product.expiryDate).status === this.expiry())),
+          (this.expiry() === 'consumed'
+            ? (product.consumedQuantity ?? 0) > 0
+            : remainingQuantity(product) > 0 &&
+              (this.expiry() === 'all' ||
+                expiryInfo(product.expiryDate).status === this.expiry())),
       )
       .sort((a, b) =>
         (a.expiryDate ?? '9999').localeCompare(b.expiryDate ?? '9999'),
       );
   });
   readonly quantity = computed(() =>
-    this.filtered().reduce((sum, product) => sum + (this.expiry() === 'consumed' ? product.consumedQuantity ?? 0 : remainingQuantity(product)), 0),
+    this.filtered().reduce(
+      (sum, product) =>
+        sum +
+        (this.expiry() === 'consumed'
+          ? (product.consumedQuantity ?? 0)
+          : remainingQuantity(product)),
+      0,
+    ),
   );
 
   ngOnInit(): void {
@@ -95,7 +108,9 @@ export class ProductsComponent implements OnInit {
         this.storageId.set(params.get('stockage') || 'all');
         const expiry = params.get('etat') ?? 'all';
         this.expiry.set(
-          ['soon', 'expired', 'normal', 'consumed'].includes(expiry) ? expiry : 'all',
+          ['soon', 'expired', 'normal', 'consumed'].includes(expiry)
+            ? expiry
+            : 'all',
         );
         this.search.set(params.get('recherche') ?? '');
       });
@@ -128,7 +143,11 @@ export class ProductsComponent implements OnInit {
     const product = this.selected(),
       values = data.products[0];
     if (!product?.id || !product.storageId || !values) return;
-    const updated = { ...product, ...values, quantity: (values.quantity ?? 1) + (product.consumedQuantity ?? 0) };
+    const updated = {
+      ...product,
+      ...values,
+      quantity: (values.quantity ?? 1) + (product.consumedQuantity ?? 0),
+    };
     await this.perform(async () => {
       await firstValueFrom(
         this.api.updateProduct(product.storageId!, product.id!, updated),
@@ -142,8 +161,12 @@ export class ProductsComponent implements OnInit {
     const product = this.selected();
     if (!product?.id || !product.storageId) return;
     await this.perform(async () => {
-      const updated = await firstValueFrom(this.api.consumeProduct(product.storageId!, product.id!, quantity));
-      this.inventory.products.update(products => products.map(item => item.id === product.id ? updated : item));
+      const updated = await firstValueFrom(
+        this.api.consumeProduct(product.storageId!, product.id!, quantity),
+      );
+      this.inventory.products.update((products) =>
+        products.map((item) => (item.id === product.id ? updated : item)),
+      );
     });
   }
   async delete(): Promise<void> {
@@ -163,7 +186,11 @@ export class ProductsComponent implements OnInit {
     this.busy.set(true);
     this.error.set('');
     try {
-      await action();
+      await this.notifications.track(action, {
+        pending: 'Mise à jour du produit…',
+        success: 'Produit mis à jour.',
+        error: 'Impossible de mettre à jour le produit.',
+      });
       this.mode.set(null);
       this.selected.set(null);
     } catch {

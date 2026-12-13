@@ -15,11 +15,7 @@
         (delete)="deleteStorage.emit($event)"
       />
     }
-    <button
-      class="storage-add"
-      type="button"
-      (click)="addStorage.emit('FRIDGE')"
-    >
+    <button class="storage-add" type="button" (click)="addStorage.emit()">
       ＋ Créer un stockage
     </button>
   </div>

@@ -37,3 +37,55 @@ button {
   color: v.$color-surface;
   border-color: v.$color-primary;
 }
+
+.storage-types {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: v.$spacing-sm;
+  margin: 0 0 v.$spacing-md;
+  padding: 0;
+  border: 0;
+  legend {
+    margin-bottom: v.$spacing-sm;
+    font-weight: 600;
+  }
+  label {
+    display: flex;
+    gap: v.$spacing-sm;
+    align-items: flex-start;
+    border: 1px solid v.$color-border;
+    border-radius: v.$radius-sm;
+    padding: v.$spacing-md;
+    cursor: pointer;
+  }
+  label.selected {
+    border-color: v.$color-primary;
+    background: v.$color-primary-light;
+  }
+  input {
+    width: 16px;
+    min-height: 16px;
+    padding: 0;
+    margin: 2px 0 0;
+    accent-color: v.$color-primary;
+  }
+  strong,
+  small {
+    display: block;
+  }
+  strong {
+    font-size: v.$font-size-sm;
+  }
+  small {
+    margin-top: v.$spacing-xs;
+    color: v.$color-text-muted;
+    font-size: v.$font-size-xs;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+}
+@media (max-width: v.$breakpoint-small) {
+  .storage-types {
+    grid-template-columns: 1fr;
+  }
+}

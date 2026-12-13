@@ -1,3 +1,4 @@
+import { AlertComponent } from '../../../../shared/ui/alert/alert.component';
 import { ModalComponent } from '../../../../shared/ui/modal/modal.component';
 import { Component, input, output, signal, effect } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -11,7 +12,7 @@ export interface StorageFormData {
 
 @Component({
   selector: 'app-storage-form-modal',
-  imports: [ModalComponent, FormsModule],
+  imports: [AlertComponent, ModalComponent, FormsModule],
   templateUrl: './storage-form-modal.component.html',
   styleUrl: './storage-form-modal.component.scss',
 })
@@ -19,7 +20,6 @@ export class StorageFormModalComponent {
   readonly storage = input<StorageDto | null>(null);
   readonly saving = input(false);
   readonly errorMessage = input<string | null>(null);
-  readonly initialType = input<NonNullable<StorageDto['type']>>('FRIDGE');
 
   readonly save = output<StorageFormData>();
   readonly cancel = output<void>();
@@ -32,7 +32,7 @@ export class StorageFormModalComponent {
       const storage = this.storage();
 
       this.name.set(storage?.name ?? '');
-      this.type.set(storage?.type ?? this.initialType());
+      this.type.set(storage?.type ?? 'FRIDGE');
     });
   }
 

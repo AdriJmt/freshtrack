@@ -9,12 +9,43 @@
   (closed)="cancel.emit()"
 >
   <form (ngSubmit)="submit()">
+    <fieldset class="storage-types" [disabled]="saving()">
+      <legend>Type de stockage</legend>
+      <label [class.selected]="type() === 'FRIDGE'"
+        ><input
+          type="radio"
+          name="storageType"
+          value="FRIDGE"
+          [ngModel]="type()"
+          (ngModelChange)="type.set($event)"
+        /><span
+          ><strong>Réfrigérateur</strong
+          ><small>Produits à conserver au frais</small></span
+        ></label
+      >
+      <label [class.selected]="type() === 'CUPBOARD'"
+        ><input
+          type="radio"
+          name="storageType"
+          value="CUPBOARD"
+          [ngModel]="type()"
+          (ngModelChange)="type.set($event)"
+        /><span
+          ><strong>Placard</strong
+          ><small>Réserves à température ambiante</small></span
+        ></label
+      >
+    </fieldset>
     <label for="storage-name">Nom du stockage</label>
     <input
       id="storage-name"
       name="storageName"
       type="text"
-      placeholder="Ex. : Frigo de la cuisine"
+      [placeholder]="
+        type() === 'FRIDGE'
+          ? 'Ex. : Frigo de la cuisine'
+          : 'Ex. : Placard des réserves'
+      "
       maxlength="80"
       required
       [disabled]="saving()"
@@ -22,7 +53,7 @@
       (ngModelChange)="name.set($event)"
     />
     @if (errorMessage()) {
-      <p class="error" role="alert">{{ errorMessage() }}</p>
+      <app-alert type="error">{{ errorMessage() }}</app-alert>
     }
     <footer class="modal-footer">
       <button type="button" [disabled]="saving()" (click)="cancel.emit()">

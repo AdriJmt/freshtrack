@@ -1,0 +1,82 @@
+@use 'styles/abstracts/variables' as v;
+h3 {
+  font-size: v.$font-size-base;
+  margin: 0 0 v.$spacing-sm;
+}
+.muted {
+  color: v.$color-text-muted;
+  margin: 0 0 v.$spacing-md;
+}
+.ingredients {
+  list-style: none;
+  margin: 0 0 v.$spacing-lg;
+  padding: 0;
+}
+.ingredients li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: v.$spacing-sm;
+  border-bottom: 1px solid v.$color-border;
+  padding: v.$spacing-sm 0;
+}
+small {
+  display: block;
+  color: v.$color-text-muted;
+  font-size: inherit;
+}
+.status {
+  color: v.$color-warning;
+  font-size: v.$font-size-xs;
+  text-align: right;
+}
+.status--stock {
+  color: v.$color-primary;
+}
+ol {
+  padding-left: v.$spacing-lg;
+  margin: 0 0 v.$spacing-lg;
+}
+ol li {
+  margin-bottom: v.$spacing-sm;
+  padding-left: v.$spacing-xs;
+}
+.destination {
+  padding-top: v.$spacing-md;
+  border-top: 1px solid v.$color-border;
+}
+label {
+  display: grid;
+  gap: v.$spacing-sm;
+  font-weight: 600;
+}
+.notice {
+  background: v.$color-warning-background;
+  color: v.$color-warning;
+  padding: v.$spacing-sm;
+  border-radius: v.$radius-sm;
+}
+.error {
+  color: v.$color-danger;
+}
+button {
+  background: v.$color-surface;
+  color: v.$color-text;
+  border: 1px solid v.$color-border;
+  cursor: pointer;
+}
+.primary {
+  background: v.$color-primary;
+  color: v.$color-surface;
+  border-color: v.$color-primary;
+}
+
+.recipe-detail__photo {
+  border-radius: v.$radius-md;
+  overflow: hidden;
+}
+.photo-caption {
+  margin: v.$spacing-xs 0 v.$spacing-lg;
+  color: v.$color-text-muted;
+  font-size: v.$font-size-xs;
+}

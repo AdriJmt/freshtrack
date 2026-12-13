@@ -1,9 +1,10 @@
+import { AlertComponent } from '../../../../shared/ui/alert/alert.component';
 import { ModalComponent } from '../../../../shared/ui/modal/modal.component';
 import { Component, input, output } from '@angular/core';
 
 @Component({
   selector: 'app-confirm-delete-modal',
-  imports: [ModalComponent],
+  imports: [AlertComponent, ModalComponent],
   templateUrl: './confirm-delete-modal.component.html',
   styleUrl: './confirm-delete-modal.component.scss',
 })

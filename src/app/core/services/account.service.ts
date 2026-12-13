@@ -30,4 +30,12 @@ export class AccountService {
       }),
     );
   }
+  delete(password: string): Promise<void> {
+    return firstValueFrom(
+      this.http.request<void>('DELETE', this.url, {
+        body: { password },
+        withCredentials: true,
+      }),
+    );
+  }
 }

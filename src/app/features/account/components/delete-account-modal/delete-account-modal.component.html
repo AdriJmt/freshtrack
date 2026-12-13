@@ -1,0 +1,49 @@
+<app-modal
+  title="Supprimer mon compte"
+  [busy]="busy()"
+  (closed)="cancel.emit()"
+>
+  <form (ngSubmit)="submit()">
+    <p>
+      Votre compte, vos stockages, vos produits et votre historique seront
+      définitivement supprimés.
+    </p>
+    <label for="delete-account-password"
+      >Confirmez votre mot de passe actuel</label
+    ><app-password-field
+      controlId="delete-account-password"
+      label="Mot de passe pour supprimer le compte"
+      name="password"
+      [(ngModel)]="password"
+      [disabled]="busy()"
+      required
+    />
+    <label class="acknowledgement"
+      ><input
+        type="checkbox"
+        name="acknowledged"
+        [(ngModel)]="acknowledged"
+        [disabled]="busy()"
+      />Je comprends que cette suppression est définitive.</label
+    >
+    @if (error()) {
+      <app-alert type="error">{{ error() }}</app-alert>
+    }
+    <footer class="modal-footer">
+      <button
+        class="action"
+        type="button"
+        [disabled]="busy()"
+        (click)="cancel.emit()"
+      >
+        Annuler</button
+      ><button
+        class="action danger"
+        type="submit"
+        [disabled]="busy() || !password || !acknowledged"
+      >
+        {{ busy() ? 'Suppression…' : 'Supprimer définitivement mon compte' }}
+      </button>
+    </footer>
+  </form>
+</app-modal>

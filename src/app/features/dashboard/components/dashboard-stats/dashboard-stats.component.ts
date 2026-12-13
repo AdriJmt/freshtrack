@@ -11,7 +11,11 @@ import { expiryInfo } from '../../../inventory/utils/product-expiry';
 })
 export class DashboardStatsComponent {
   readonly products = input.required<ProductDto[]>();
-  readonly references = computed(() => this.products().filter(product => remainingQuantity(product) > 0).length);
+  readonly references = computed(
+    () =>
+      this.products().filter((product) => remainingQuantity(product) > 0)
+        .length,
+  );
   readonly storageCount = input(0);
   readonly counts = computed(() => {
     const counts = { all: 0, soon: 0, expired: 0, consumed: 0 };

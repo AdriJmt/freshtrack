@@ -1,0 +1,22 @@
+@use 'variables' as v;
+
+// Reusable surface feedback; touch devices keep a stable layout while scrolling.
+@mixin surface {
+  transition:
+    translate v.$motion-base v.$motion-ease,
+    box-shadow v.$motion-base v.$motion-ease,
+    border-color v.$motion-fast ease;
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    &:hover {
+      translate: 0 -3px;
+      box-shadow: 0 10px 28px rgba(v.$color-text, 0.09);
+    }
+  }
+}
+
+@mixin popover {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: fresh-popover-in v.$motion-fast v.$motion-ease;
+    transform-origin: top center;
+  }
+}

@@ -63,7 +63,7 @@ $font-size-xl: 24px;
 
 // Components
 $button-height: 46px;
-$input-height: 54px;
+$input-height: 40px;
 
 // Status
 $color-warning: #a15c07;
@@ -83,7 +83,13 @@ $color-storage-cupboard-text: #80633f;
 
 // Compact scan controls
 $button-height-sm: 34px;
-$input-height-sm: 38px;
+$input-height-sm: 36px;
 
 // Compact modal typography
 $font-size-md: 16px;
+
+// Shared motion: short feedback, calm entrances, no layout animation.
+$motion-fast: 140ms;
+$motion-base: 220ms;
+$motion-slow: 340ms;
+$motion-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
